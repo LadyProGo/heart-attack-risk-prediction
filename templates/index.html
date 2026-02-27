@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Heart Attack Risk Prediction - Clinician UI</title>
+
+  <style>
+    :root{
+      --bg: #f5f9ff;
+      --text: #0f172a;
+      --border: #dbeafe;
+      --blue-600: #2563eb;
+      --blue-700: #1d4ed8;
+      --shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    body{
+      margin: 0;
+      background: radial-gradient(1200px 600px at 15% 0%, #eff6ff, var(--bg));
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+
+    .wrap{
+      max-width: 900px;
+      margin: 12px auto;
+      padding: 0 12px;
+    }
+
+    .topbar{
+      position: sticky;
+      top: 0;
+      background: rgba(245, 249, 255, 0.95);
+      border-bottom: 1px solid #dbeafe;
+      padding: 14px 0;
+    }
+
+    .topbar-inner{
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 0 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .title-block{
+      text-align: center;
+      flex: 1;
+    }
+
+    h1{
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .notice{
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: #eef4ff;
+      border-radius: 10px;
+      font-size: 12px;
+      color: #334155;
+      line-height: 1.4;
+      text-align: justify;
+    }
+
+    .btn{
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+	  margin-top:36px;
+    }
+
+    .card{
+	  max-width: 980px;
+	  margin: 14px auto;
+	}
+
+    .content{
+      padding: 12px;
+    }
+
+    .sections{
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .section{
+      border: 1px solid #e0f2fe;
+      border-radius: 14px;
+      padding: 10px;
+	  margin-left: 18px;
+    }
+
+    .section h2{
+      margin: 0 0 8px 0;
+      font-size: 13px;
+      color: #0b2555;
+    }
+
+    .grid{
+      display: grid;
+      grid-template-columns: 360px 360px;
+	  gap: 10px 28px;
+	  justify-content: center;
+	  align-items: start;
+	  
+    }
+
+    .field{
+      display: flex;
+      flex-direction: column;
+	  max-width: 360px;
+    }
+
+    label{
+      font-size: 12px;
+      margin-bottom: 4px;
+      color: #0b2555;
+    }
+
+    input, select{
+      padding: 5px 7px;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      font-size: 12px;
+    }
+
+    input:focus, select:focus{
+      border-color: var(--blue-600);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+      outline: none;
+    }
+	
+  </style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="title-block">
+      <h1>Heart Attack Risk Prediction</h1>
+
+      <div class="notice">
+        Important note: The dataset was provided in normalized form and the original scaling rules are unavailable, so this demo expects numeric inputs in the range [0-1]. The units displayed in the interface reflect how the service would operate with real, non-normalized clinical data in production. This tool is intended for educational purposes only and should not replace professional medical judgment.
+      </div>
+
+    </div>
+    <button class="btn" type="submit" form="predict-form">Predict risk</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="card">
+
+    <form id="predict-form" method="post" action="/ui/predict">
+      <div class="content">
+
+        <div class="sections">
+
+          <!-- Vitals -->
+          <div class="section">
+            <h2>Vitals & Labs</h2>
+            <div class="grid">
+              {% for f in ["age","heart_rate","systolic_blood_pressure","diastolic_blood_pressure","cholesterol","triglycerides","blood_sugar","bmi"] %}
+              <div class="field">
+                <label>{{ labels.get(f,f) }}</label>
+                <input name="{{ f }}" type="number" step="any" value="{{ defaults.get(f,'') }}" required>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <!-- Lifestyle -->
+          <div class="section">
+            <h2>Lifestyle</h2>
+            <div class="grid">
+
+              <div class="field">
+                <label>Smoking (0/1)</label>
+                <select name="smoking">
+                  <option value="0">No (0)</option>
+                  <option value="1">Yes (1)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label>Alcohol consumption (0/1)</label>
+                <select name="alcohol_consumption">
+                  <option value="0">No (0)</option>
+                  <option value="1">Yes (1)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label>Exercise hours per week (0-168)</label>
+                <input type="number" name="exercise_hours_per_week" step="any" value="{{ defaults.get('exercise_hours_per_week','') }}" required>
+              </div>
+
+              <div class="field">
+                <label>Physical activity days per week (0-7)</label>
+                <select name="physical_activity_days_per_week">
+                  {% for i in range(0,8) %}
+                  <option value="{{ i }}">{{ i }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+
+              <div class="field">
+                <label>Sedentary hours per day (0-24)</label>
+                <input type="number" name="sedentary_hours_per_day" step="any" value="{{ defaults.get('sedentary_hours_per_day','') }}" required>
+              </div>
+
+              <div class="field">
+                <label>Sleep hours per day (0-24)</label>
+                <input type="number" name="sleep_hours_per_day" step="any" value="{{ defaults.get('sleep_hours_per_day','') }}" required>
+              </div>
+
+              <div class="field">
+                <label>Stress level (1-10)</label>
+                <select name="stress_level">
+                  {% for i in range(1,11) %}
+                  <option value="{{ i }}">{{ i }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+
+              <div class="field">
+                <label>Diet type (0-3)</label>
+                <select name="diet">
+                  <option value="0">Type 0 (0)</option>
+                  <option value="1">Type 1 (1)</option>
+                  <option value="2">Type 2 (2)</option>
+                  <option value="3">Type 3 (3)</option>
+                </select>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Medical -->
+          <div class="section">
+            <h2>Medical & Demographics</h2>
+            <div class="grid">
+
+              <div class="field">
+                <label>Gender (0/1)</label>
+                <select name="gender">
+                  <option value="0">Female (0)</option>
+                  <option value="1">Male (1)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label>Income (EUR per year)</label>
+                <input type="number" name="income" step="any" value="{{ defaults.get('income','') }}" required>
+              </div>
+
+              {% for f in ["diabetes","family_history","obesity","medication_use"] %}
+              <div class="field">
+                <label>{{ labels.get(f,f) }}</label>
+                <select name="{{ f }}">
+                  <option value="0">No (0)</option>
+                  <option value="1">Yes (1)</option>
+                </select>
+              </div>
+              {% endfor %}
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </form>
+
+  </div>
+</div>
+
+</body>
+</html>

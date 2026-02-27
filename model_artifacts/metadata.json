@@ -1,0 +1,31 @@
+{
+    "model_name": "RandomForest",
+    "version": "1.0",
+    "created_at": "2026-02-24T16:36:59",
+    "threshold": 0.255,
+    "features": [
+        "age",
+        "cholesterol",
+        "heart_rate",
+        "diabetes",
+        "family_history",
+        "smoking",
+        "obesity",
+        "alcohol_consumption",
+        "exercise_hours_per_week",
+        "diet",
+        "medication_use",
+        "stress_level",
+        "sedentary_hours_per_day",
+        "income",
+        "bmi",
+        "triglycerides",
+        "physical_activity_days_per_week",
+        "sleep_hours_per_day",
+        "blood_sugar",
+        "gender",
+        "systolic_blood_pressure",
+        "diastolic_blood_pressure"
+    ],
+    "inference_pipeline": "zero_to_nan -> pre -> model (SMOTE removed)"
+}
