@@ -17,7 +17,7 @@ The final result is a production-ready inference service that runs independently
 
 ---
 
-# Problem Context
+## Problem Context
 
 Cardiovascular diseases remain one of the leading causes of mortality worldwide. Early identification of high-risk individuals can support preventive medical decisions.
 
@@ -27,7 +27,7 @@ This system is designed as a clinical decision-support prototype and not as a re
 
 ---
 
-# Dataset Description
+## Dataset Description
 
 The dataset includes structured patient-level features grouped into:
 
@@ -182,45 +182,26 @@ This separation ensures clean deployment and prevents training code from being i
 heart_attack_risk_prediction/
 
 │
-
 ├── app/
-
 │   ├── main.py
-
 │   └── schemas.py
-
 │
-
 ├── notebooks/
-
 │   └── heart_attack_risk_prediction.ipynb
-
 │
-
 ├── templates/
-
 │   └── *.html
-
 │
-
 ├── model_artifacts/
-
 │   ├── rf_pipeline.joblib
-
 │   └── metadata.json
-
 │
-
 ├── .gitignore
-
 ├── Dockerfile
-
 ├── requirements.txt
-
 └── README.md
 
 ```
-
 Note: Large model artifacts are stored using Git LFS.
 
 ### Structure Explanation
@@ -310,7 +291,7 @@ Potential extensions:
 ## Author
 
 Tatiana Pletneva Chavand
+
 Data Science & Machine Learning
 
 **Keywords:** Machine Learning, Classification, Scikit-learn, Model Deployment, FastAPI, Docker
-
